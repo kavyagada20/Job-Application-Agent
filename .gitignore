@@ -1,36 +1,54 @@
-<<<<<<< HEAD
-# Environment variables (API Keys)
+# Environment variables (API Keys & Secrets)
 .env
+.env.*
+!.env.example
 
 # Python
 __pycache__/
 *.py[cod]
 *$py.class
+*.so
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments
 .venv/
 venv/
 env/
+ENV/
+env.bak/
+venv.bak/
 
-# Project specific files
+# Project-specific generated outputs & temporary files
 outputs/
 temp_*
 
-# OS generated files
-=======
-# Environment variables (API Keys)
-.env
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
 
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-.venv/
-venv/
-env/
-
-# Project specific files
-outputs/
-temp_*
+# Editor & IDE configurations
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
 
 # OS generated files
->>>>>>> 06116eaa0f9be49c8fcaabd5f2720b3ecc5dc093
 .DS_Store
+Thumbs.db
+Desktop.ini

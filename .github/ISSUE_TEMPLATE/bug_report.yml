@@ -1,0 +1,76 @@
+name: Bug Report
+description: Report an issue, broken functionality, or unexpected behaviour.
+title: "[BUG]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue! Please ensure that you do not include sensitive data, personal information, or API keys in your submission.
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: A clear and concise description of what the bug is.
+      placeholder: Describe the problem in detail...
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Provide step-by-step instructions to reproduce the behaviour.
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. Enter input '...'
+        4. See error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behaviour
+      description: A clear and concise description of what you expected to happen.
+      placeholder: What should have happened?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behaviour
+      description: What actually occurred instead.
+      placeholder: What happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: logs_screenshots
+    attributes:
+      label: Relevant Logs, Error Output, or Screenshots
+      description: Paste terminal output, browser console logs, or drag-and-drop screenshots here. Please redact any API keys or personal candidate data before sharing.
+      render: shell
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment & Versions
+      description: Relevant details about your setup.
+      value: |
+        - OS: [e.g. Windows 11, macOS Sequoia, Ubuntu 24.04]
+        - Python Version: [e.g. 3.10.12, 3.12.0]
+        - Browser: [e.g. Chrome 128, Firefox 130]
+        - Deployment: [e.g. Local Flask, Render]
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Pre-Submission Checklist
+      description: Please verify each item below before submitting.
+      options:
+        - label: I have verified this bug is reproducible with the latest code on the `main` branch.
+          required: true
+        - label: I have searched existing GitHub issues and confirmed this is not a duplicate.
+          required: true
+        - label: I have confirmed that no API keys, secrets, or personal candidate data (PII) are included in this report.
+          required: true
+
