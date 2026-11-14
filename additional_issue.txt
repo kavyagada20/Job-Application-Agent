@@ -1,0 +1,79 @@
+8 additional audit findings, priorities, affected files and verification notes.
+
+ADDITIONAL ISSUES — Job-Application-Agent
+
+Purpose
+
+This document records additional findings from the supplied audit report
+that are separate from the 14 main GitHub issues.
+
+Important: - These findings have not yet been independently
+re-verified. - Verify each finding against the current code before
+creating a GitHub issue. - Check for overlap with the 14 existing issues
+and with any fixes already made. - Do not create duplicate issues. -
+Keep the priority as a provisional triage value until the finding is
+reproduced.
+
+Additional issue backlog
+
+1.  Priority: P1 Issue title: Empty form submission triggers default
+    test resume processing Affected area: web.py Verification notes:
+    Submit the relevant form with all fields empty and inspect whether
+    the application unexpectedly loads or processes a default/test
+    resume. Confirm the intended validation behaviour.
+
+2.  Priority: P1 Issue title: LLM failures are silently replaced with
+    static fallback responses Affected area: web.py, agents Verification
+    notes: Simulate or mock an LLM/API failure. Check whether the UI
+    presents a static fallback as if it were a successful AI-generated
+    result. Confirm that failures and partial results are clearly
+    communicated and safely logged.
+
+3.  Priority: P2 Issue title: Job scraper fallback returns unstructured
+    Python list output Affected area: tools/url_scraper.py Verification
+    notes: Exercise the scraper fallback path and inspect its return
+    type and downstream consumers. Confirm whether callers receive a
+    consistent structured result.
+
+4.  Priority: P2 Issue title: Unused prompt templates are disconnected
+    from agent implementations Affected area: prompts/, agents
+    Verification notes: Trace the runtime prompt-loading path for each
+    relevant agent. Determine whether the template files are genuinely
+    unused, duplicated, or intentionally retained.
+
+5.  Priority: P2 Issue title: README and actual Groq model configuration
+    are inconsistent Affected area: README.md, config.py Verification
+    notes: Compare the documented default model and environment-variable
+    instructions with the model actually selected by the application.
+    Update documentation or configuration only after confirming the
+    intended source of truth.
+
+6.  Priority: P2 Issue title: Dependency list contains potentially
+    unused packages Affected area: requirements.txt Verification notes:
+    Check imports, runtime entry points, deployment commands, and
+    optional features before removing anything. Do not remove transitive
+    or deployment-required dependencies based only on a text search.
+
+7.  Priority: P3 Issue title: Loading progress indicator does not
+    reflect actual backend progress Affected area: static/script.js
+    Verification notes: Compare the displayed progress behaviour with
+    backend workflow events. Determine whether the indicator is
+    simulated, time-based, or driven by real task progress.
+
+8.  Priority: P3 Issue title: Test-resume loader uses repository owner’s
+    personal resume Affected area: Frontend, backend Verification notes:
+    Trace the test/demo resume-loading flow. Confirm whether a personal
+    resume is bundled, served, or processed, and replace it with clearly
+    synthetic sample data if confirmed.
+
+Review checklist
+
+[ ] Re-check each finding against the current repository. [ ] Record
+exact file paths and line references. [ ] Reproduce the behaviour where
+practical. [ ] Check whether an existing issue already covers the same
+root cause. [ ] Check whether the issue has already been fixed. [ ]
+Create only distinct, verified issues. [ ] Use the priority labels
+consistently with the repository’s triage policy. [ ] Do not expose real
+candidate personal data in examples, screenshots, logs, or test
+fixtures.
+
